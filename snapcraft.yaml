@@ -15,7 +15,7 @@ icon: org.quackstaton.QuackStation.png
 apps:
   quackstation-emulator:
     command-chain: [define-variables]
-    command: usr/bin/duckstation-qt
+    command: usr/bin/quackstation-qt
     desktop: usr/share/applications/org.quackstation.QuackStation.desktop
     common-id: org.quackstation.QuackStation
     environment:
@@ -133,7 +133,8 @@ parts:
   quackstation-emulator:
     after: [shaderc]
     plugin: cmake
-    source: https://github.com/cameronbosch/quackstation.git
+    source: https://github.com/Kyuyrii/quackstation.git
+#    source: https://github.com/cameronbosch/quackstation.git
 #    source-tag: $SNAPCRAFT_PROJECT_VERSION
     build-packages:
       - clang
@@ -159,8 +160,8 @@ parts:
       # Disables ENABLE_DISCORD_PRESENCE in src/core/system.cpp
       sed -i 's/#ifdef ENABLE_DISCORD_PRESENCE/#undef ENABLE_DISCORD_PRESENCE\n#ifdef ENABLE_DISCORD_PRESENCE/' src/core/system.cpp
 
-      sed -i 's/COMPONENTS/COMPONENTS GuiPrivate/g' src/duckstation-qt/CMakeLists.txt
-      sed -i 's/Qt6::Widgets/Qt6::Widgets Qt6::GuiPrivate/g' src/duckstation-qt/CMakeLists.txt
+      sed -i 's/COMPONENTS/COMPONENTS GuiPrivate/g' src/quackstation-qt/CMakeLists.txt
+      sed -i 's/Qt6::Widgets/Qt6::Widgets Qt6::GuiPrivate/g' src/quackstation-qt/CMakeLists.txt
     override-build: |
       cmake "${CRAFT_PART_SRC}" -G Ninja \
         -DCMAKE_INSTALL_PREFIX=/usr \
